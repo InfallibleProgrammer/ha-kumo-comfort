@@ -265,6 +265,15 @@ class KumoDeviceCoordinator(DataUpdateCoordinator[DeviceState]):
             registry.async_update_device(entry.id, sw_version=firmware)
         self._sw_version = firmware
 
+    async def async_request_status(self) -> None:
+        """Ask the unit itself for its status. The answer, if any, arrives as a push."""
+        try:
+            await self.link.async_request_status()
+        except KumoError as err:
+            _LOGGER.debug(
+                "Status request for %s failed: %s", short_serial(self.serial), type(err).__name__
+            )
+
     async def async_run_exclusive[T](self, job: Callable[[], Awaitable[T]]) -> T | None:
         """Run job with no command or poll in flight on this unit; None once closing."""
         async with self._commands.lock, self._poll_lock:
