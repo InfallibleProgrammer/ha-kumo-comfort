@@ -93,6 +93,11 @@ def _pair(unit: UnitCredentials) -> tuple[str, str]:
     return unit.password_b64.reveal(), unit.crypto_serial_hex.reveal()
 
 
+def _stored_login(entry: ConfigEntry) -> tuple[str | None, ...]:
+    """The account login stored in the entry."""
+    return tuple(entry.data.get(key) for key in (CONF_USERNAME, CONF_PASSWORD, CONF_REFRESH_TOKEN))
+
+
 class KumoHub:
     """One per entry: object graph, lifecycle and device inventory."""
 
@@ -119,6 +124,7 @@ class KumoHub:
         self._known: dict[str, tuple[tuple[str, str], str]] = {}
         self.services = UnitServices(self)
         self._site_ids: list[str] = list(entry.data.get(CONF_SITE_IDS) or [])
+        self._login = _stored_login(entry)
 
         self.rest: CloudRestClient | None = None
         self.tokens: TokenManager | None = None
@@ -492,12 +498,18 @@ class KumoHub:
         Kumo issues a new year-long refresh token on every login and refresh, so the
         stored one stays current as long as Home Assistant talks to the cloud. An entry
         set up with a password drops it here after its first successful login.
+
+        Reauth and reconfigure save a new login before this hub stops. A token this hub
+        gets after that belongs to the old login, so it is not stored.
         """
+        if _stored_login(self.entry) != self._login:
+            return
         data = {k: v for k, v in self.entry.data.items() if k != CONF_PASSWORD}
         if data.get(CONF_REFRESH_TOKEN) == token and CONF_PASSWORD not in self.entry.data:
             return
         data[CONF_REFRESH_TOKEN] = token
         self.hass.config_entries.async_update_entry(self.entry, data=data)
+        self._login = _stored_login(self.entry)
 
     @callback
     def async_check_cloud_auth(self, serial: str) -> None:

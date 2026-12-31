@@ -385,6 +385,49 @@ async def test_rejected_login_asks_to_sign_in_once_an_adapter_refuses_its_creden
     assert _asks_to_sign_in(hass)
 
 
+async def test_garbled_refresh_reply_does_not_ask_to_sign_in(
+    hass: HomeAssistant, setup: Setup, kumo: FakeKumo
+) -> None:
+    entry = await setup()
+    stored = entry.data["refresh_token"]
+    kumo.garbled_refresh = True
+    await reload(hass, entry)
+    assert entry.state is ConfigEntryState.LOADED  # with the units it remembers
+    assert not _asks_to_sign_in(hass)
+    assert not _login_repair(hass)
+    assert entry.data["refresh_token"] == stored
+
+    kumo.garbled_refresh = False
+    assert await entry.runtime_data.tokens.async_access_token()
+    assert entry.data["refresh_token"] == kumo.issued[-1] != stored
+
+
+@pytest.mark.parametrize(
+    "login",
+    [
+        {"username": "new@example.com", "refresh_token": "new"},
+        {"username": USER, "password": "new"},  # signed in again, but got no token
+    ],
+)
+async def test_a_replaced_login_is_not_overwritten_by_the_running_hub(
+    hass: HomeAssistant, setup: Setup, kumo: FakeKumo, login: dict[str, str]
+) -> None:
+    entry = await setup()
+    tokens = entry.runtime_data.tokens
+
+    async def renew() -> str:
+        await tokens.async_invalidate(await tokens.async_access_token())
+        return kumo.issued[-1]
+
+    for _ in range(2):  # its own new tokens are stored
+        assert await renew() == entry.data["refresh_token"]
+
+    old = {k: v for k, v in entry.data.items() if k not in ("username", "refresh_token")}
+    hass.config_entries.async_update_entry(entry, data={**old, **login})
+    await renew()
+    assert entry.data == {**old, **login}
+
+
 async def test_daily_refresh_adds_and_renames_units(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, setup: Setup, kumo: FakeKumo
 ) -> None:
