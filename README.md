@@ -1,4 +1,4 @@
-# Mitsubishi Comfort (WS) for Home Assistant
+# Mitsubishi Comfort (cloud + local) for Home Assistant
 
 Control Mitsubishi Electric heat pumps and mini-splits from Home Assistant through the **Mitsubishi Comfort app's cloud (Kumo Cloud v3)**. Updates arrive live over a WebSocket instead of polling. If you also have local unit credentials, the integration talks to your Wi-Fi adapters directly on your network.
 
@@ -54,7 +54,7 @@ Copy `custom_components/kumo_comfort` from the [latest release](https://github.c
 
 ## Setup
 
-Go to **Settings → Devices & services → Add integration** and pick **Mitsubishi Comfort (WS)**. Choose a setup method:
+Go to **Settings → Devices & services → Add integration** and pick **Mitsubishi Comfort (cloud + local)**. Choose a setup method:
 
 | Method | When to use it |
 |---|---|
@@ -105,7 +105,7 @@ The integration also provides **diagnostics** (Settings → Devices & services �
 
 ## Configuration options
 
-Open **Settings → Devices & services → Mitsubishi Comfort (WS) → Configure**:
+Open **Settings → Devices & services → Mitsubishi Comfort (cloud + local) → Configure**:
 
 | Section | What it covers |
 |---|---|
@@ -207,7 +207,7 @@ The Compressor sensor needs CN105 code 0x06. The 0x03 runtime counter is still e
 
 ## Removal
 
-1. Go to **Settings → Devices & services → Mitsubishi Comfort (WS)**, open the ⋮ menu and choose **Delete**. This removes the devices and entities.
+1. Go to **Settings → Devices & services → Mitsubishi Comfort (cloud + local)**, open the ⋮ menu and choose **Delete**. This removes the devices and entities.
 2. Remove the integration from **Marketplace** (or delete `custom_components/kumo_comfort` if you installed it by hand).
 3. Restart Home Assistant.
 
@@ -222,7 +222,10 @@ Up to v2.6.0-beta.7, this integration used the domain `ha_kumo_ws`, like EnumC's
 3. Under **Settings → Devices & services**, delete the integration.
 4. Uninstall it in **Marketplace** and restart Home Assistant.
 5. [Install this version](#installation), restart, and [set it up](#setup) again.
-6. Check your dashboards, automations and voice assistants. An entity that gets the same entity ID as before keeps its history.
+6. Check the entity IDs. They can come back different, for example `climate.master_bedroom` instead of `climate.master_bedroom_master_bedroom`. Change them back to the old ones, and your dashboards and automations work again and the history continues.
+7. If you share units with Apple Home through HomeKit Bridge, reload the bridge. Each unit shows up as a new accessory, so set its room again and add it back to your scenes and automations.
+
+Some sensors, such as humidity, only appear once they have a value.
 
 Don't run both at the same time: they would control the same units.
 
