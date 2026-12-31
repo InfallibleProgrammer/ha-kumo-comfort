@@ -2,8 +2,8 @@
 
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.cloud.codec import CloudCodec, CloudRequest
-from custom_components.ha_kumo_ws.pykumo2.domain.commands import (
+from custom_components.kumo_comfort.pykumo2.cloud.codec import CloudCodec, CloudRequest
+from custom_components.kumo_comfort.pykumo2.domain.commands import (
     Batch,
     InjectRoomTemp,
     RebootAdapter,
@@ -15,14 +15,14 @@ from custom_components.ha_kumo_ws.pykumo2.domain.commands import (
     SetTempSource,
     SetVane,
 )
-from custom_components.ha_kumo_ws.pykumo2.domain.enums import (
+from custom_components.kumo_comfort.pykumo2.domain.enums import (
     FanSpeed,
     HvacMode,
     TempSource,
     VaneDirection,
 )
-from custom_components.ha_kumo_ws.pykumo2.domain.state import DeviceState
-from custom_components.ha_kumo_ws.pykumo2.errors import CommandNotSupportedError
+from custom_components.kumo_comfort.pykumo2.domain.state import DeviceState
+from custom_components.kumo_comfort.pykumo2.errors import CommandNotSupportedError
 
 CODEC = CloudCodec()
 HEATING = DeviceState("S1", power=True, mode=HvacMode.HEAT)

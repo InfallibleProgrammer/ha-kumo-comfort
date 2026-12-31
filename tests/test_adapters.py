@@ -7,14 +7,14 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from homeassistant.core import HomeAssistant
 
-from custom_components.ha_kumo_ws.adapters import (
+from custom_components.kumo_comfort.adapters import (
     CloudInventory,
     SignedProber,
     async_default_cidrs,
     async_discover_addresses,
 )
-from custom_components.ha_kumo_ws.cloud_client import cloud_http_client
-from custom_components.ha_kumo_ws.pykumo2.errors import CloudError
+from custom_components.kumo_comfort.cloud_client import cloud_http_client
+from custom_components.kumo_comfort.pykumo2.errors import CloudError
 
 from .conftest import PACKAGE, LoadEntry
 from .kumo import BEDROOM, OFFICE, FakeKumo, credentials

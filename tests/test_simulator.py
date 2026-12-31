@@ -8,8 +8,8 @@ import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 
-from custom_components.ha_kumo_ws.pykumo2.cloud.socket import CloudSocketSession
-from custom_components.ha_kumo_ws.pykumo2.transport import LeaseReason
+from custom_components.kumo_comfort.pykumo2.cloud.socket import CloudSocketSession
+from custom_components.kumo_comfort.pykumo2.transport import LeaseReason
 from scripts.log_to_recording import KEEP, main
 
 from .conftest import LoadEntry, pass_time

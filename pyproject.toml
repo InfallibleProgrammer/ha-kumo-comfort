@@ -1,5 +1,5 @@
 [project]
-name = "ha_kumo_ws"
+name = "kumo_comfort"
 version = "0.0.0"  # Not used; the real version is in manifest.json.
 requires-python = ">=3.14.2"
 dependencies = [
@@ -31,7 +31,7 @@ pythonpath = ["."]
 
 [tool.coverage.run]
 # The whole integration, so untested Home Assistant code shows up too.
-source = ["custom_components/ha_kumo_ws"]
+source = ["custom_components/kumo_comfort"]
 branch = true
 
 [tool.coverage.report]

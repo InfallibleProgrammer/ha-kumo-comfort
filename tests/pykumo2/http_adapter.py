@@ -10,8 +10,8 @@ from typing import Any
 
 from aiohttp import web
 
-from custom_components.ha_kumo_ws.pykumo2.credentials.models import Secret, UnitCredentials
-from custom_components.ha_kumo_ws.pykumo2.local.signing import compute_token
+from custom_components.kumo_comfort.pykumo2.credentials.models import Secret, UnitCredentials
+from custom_components.kumo_comfort.pykumo2.local.signing import compute_token
 
 SERIAL = "1234P567890ABCD"
 CREDS = UnitCredentials(SERIAL, Secret("cGFzc3dvcmQ="), Secret("0123456789abcdef01"))

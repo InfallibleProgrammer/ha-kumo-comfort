@@ -2,7 +2,7 @@
 
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.domain.fahrenheit import C_TO_F, F_TO_C, c_to_f, f_to_c
+from custom_components.kumo_comfort.pykumo2.domain.fahrenheit import C_TO_F, F_TO_C, c_to_f, f_to_c
 
 
 @pytest.mark.parametrize(

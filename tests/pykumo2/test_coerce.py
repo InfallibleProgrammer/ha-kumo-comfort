@@ -4,7 +4,13 @@ import math
 
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.util.coerce import as_bool, as_float, as_int, as_str, dig
+from custom_components.kumo_comfort.pykumo2.util.coerce import (
+    as_bool,
+    as_float,
+    as_int,
+    as_str,
+    dig,
+)
 
 
 @pytest.mark.parametrize(

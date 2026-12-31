@@ -1,14 +1,14 @@
 """Tests for device state helpers and patch application."""
 
-from custom_components.ha_kumo_ws.pykumo2.domain.enums import HvacMode
-from custom_components.ha_kumo_ws.pykumo2.domain.holds import HoldTable
-from custom_components.ha_kumo_ws.pykumo2.domain.state import (
+from custom_components.kumo_comfort.pykumo2.domain.enums import HvacMode
+from custom_components.kumo_comfort.pykumo2.domain.holds import HoldTable
+from custom_components.kumo_comfort.pykumo2.domain.state import (
     DeviceState,
     StatePatch,
     WirelessSensor,
     apply_patch,
 )
-from custom_components.ha_kumo_ws.pykumo2.transport import TransportKind
+from custom_components.kumo_comfort.pykumo2.transport import TransportKind
 
 
 def test_effective_mode() -> None:

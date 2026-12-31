@@ -4,8 +4,8 @@ import math
 
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.domain.capabilities import Capabilities
-from custom_components.ha_kumo_ws.pykumo2.domain.commands import (
+from custom_components.kumo_comfort.pykumo2.domain.capabilities import Capabilities
+from custom_components.kumo_comfort.pykumo2.domain.commands import (
     Batch,
     CommandValidator,
     InjectRoomTemp,
@@ -20,13 +20,13 @@ from custom_components.ha_kumo_ws.pykumo2.domain.commands import (
     optimistic_values,
     round_half,
 )
-from custom_components.ha_kumo_ws.pykumo2.domain.enums import (
+from custom_components.kumo_comfort.pykumo2.domain.enums import (
     FanSpeed,
     HvacMode,
     TempSource,
     VaneDirection,
 )
-from custom_components.ha_kumo_ws.pykumo2.domain.state import DeviceState
+from custom_components.kumo_comfort.pykumo2.domain.state import DeviceState
 
 CAPS = Capabilities.from_profile(
     {

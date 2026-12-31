@@ -6,22 +6,22 @@ from collections.abc import Awaitable, Callable
 
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.domain.commands import CommandValidator, SetPower
-from custom_components.ha_kumo_ws.pykumo2.domain.enums import ConnectionMode, LinkState
-from custom_components.ha_kumo_ws.pykumo2.domain.state import DeviceState, StatePatch
-from custom_components.ha_kumo_ws.pykumo2.errors import (
+from custom_components.kumo_comfort.pykumo2.domain.commands import CommandValidator, SetPower
+from custom_components.kumo_comfort.pykumo2.domain.enums import ConnectionMode, LinkState
+from custom_components.kumo_comfort.pykumo2.domain.state import DeviceState, StatePatch
+from custom_components.kumo_comfort.pykumo2.errors import (
     CloudError,
     CredentialsMissingError,
     LocalAuthError,
     LocalProtocolError,
     LocalTimeoutError,
 )
-from custom_components.ha_kumo_ws.pykumo2.routing.address import AddressResolver
-from custom_components.ha_kumo_ws.pykumo2.routing.health import HealthTracker
-from custom_components.ha_kumo_ws.pykumo2.routing.policy import RoutingPolicy
-from custom_components.ha_kumo_ws.pykumo2.routing.router import DeviceLink
-from custom_components.ha_kumo_ws.pykumo2.routing.session_manager import CloudLeaseManager
-from custom_components.ha_kumo_ws.pykumo2.transport import LeaseReason, TransportKind
+from custom_components.kumo_comfort.pykumo2.routing.address import AddressResolver
+from custom_components.kumo_comfort.pykumo2.routing.health import HealthTracker
+from custom_components.kumo_comfort.pykumo2.routing.policy import RoutingPolicy
+from custom_components.kumo_comfort.pykumo2.routing.router import DeviceLink
+from custom_components.kumo_comfort.pykumo2.routing.session_manager import CloudLeaseManager
+from custom_components.kumo_comfort.pykumo2.transport import LeaseReason, TransportKind
 
 from .fakes import (
     FakeClock,

@@ -11,11 +11,11 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.ha_kumo_ws import smart_control
-from custom_components.ha_kumo_ws.const import DOMAIN
-from custom_components.ha_kumo_ws.pykumo2.domain.commands import SetFanSpeed, SetMode, SetPower
-from custom_components.ha_kumo_ws.pykumo2.domain.enums import FanSpeed, HvacMode
-from custom_components.ha_kumo_ws.smart_control import (
+from custom_components.kumo_comfort import smart_control
+from custom_components.kumo_comfort.const import DOMAIN
+from custom_components.kumo_comfort.pykumo2.domain.commands import SetFanSpeed, SetMode, SetPower
+from custom_components.kumo_comfort.pykumo2.domain.enums import FanSpeed, HvacMode
+from custom_components.kumo_comfort.smart_control import (
     ControlOptions,
     ParkRecords,
     SmartController,

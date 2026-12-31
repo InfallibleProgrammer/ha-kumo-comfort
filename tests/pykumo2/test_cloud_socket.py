@@ -8,24 +8,24 @@ from typing import Any
 import httpx
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.cloud.budget import CloudCallLedger
-from custom_components.ha_kumo_ws.pykumo2.cloud.codec import CloudCodec
-from custom_components.ha_kumo_ws.pykumo2.cloud.rest import CloudRestClient
-from custom_components.ha_kumo_ws.pykumo2.cloud.socket import CloudSocketSession
-from custom_components.ha_kumo_ws.pykumo2.cloud.transport import CloudTransport
-from custom_components.ha_kumo_ws.pykumo2.domain.commands import (
+from custom_components.kumo_comfort.pykumo2.cloud.budget import CloudCallLedger
+from custom_components.kumo_comfort.pykumo2.cloud.codec import CloudCodec
+from custom_components.kumo_comfort.pykumo2.cloud.rest import CloudRestClient
+from custom_components.kumo_comfort.pykumo2.cloud.socket import CloudSocketSession
+from custom_components.kumo_comfort.pykumo2.cloud.transport import CloudTransport
+from custom_components.kumo_comfort.pykumo2.domain.commands import (
     RebootAdapter,
     SetPower,
     SetRoomTempOffset,
 )
-from custom_components.ha_kumo_ws.pykumo2.domain.enums import HvacMode
-from custom_components.ha_kumo_ws.pykumo2.domain.state import DeviceState, StatePatch
-from custom_components.ha_kumo_ws.pykumo2.errors import (
+from custom_components.kumo_comfort.pykumo2.domain.enums import HvacMode
+from custom_components.kumo_comfort.pykumo2.domain.state import DeviceState, StatePatch
+from custom_components.kumo_comfort.pykumo2.errors import (
     AuthenticationError,
     CloudError,
     CommandNotSupportedError,
 )
-from custom_components.ha_kumo_ws.pykumo2.transport import LeaseReason, TransportKind
+from custom_components.kumo_comfort.pykumo2.transport import LeaseReason, TransportKind
 
 from .fakes import FakeClock
 
@@ -182,7 +182,7 @@ async def test_events_reach_the_listener_only_for_leased_units() -> None:
 
 
 async def test_log_has_no_full_serial_or_account_details(caplog: pytest.LogCaptureFixture) -> None:
-    caplog.set_level(logging.DEBUG, "custom_components.ha_kumo_ws")
+    caplog.set_level(logging.DEBUG, "custom_components.kumo_comfort")
     ours, other = "12Z34P567F100123A", "98Z76P543F100987B"
     rig = Rig()
     await rig.socket.acquire(ours, CLOUD_ONLY, force=("iuStatus",))

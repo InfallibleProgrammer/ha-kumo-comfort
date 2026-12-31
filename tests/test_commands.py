@@ -12,22 +12,22 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.ha_kumo_ws.const import DOMAIN
-from custom_components.ha_kumo_ws.coordinator import KumoDeviceCoordinator
-from custom_components.ha_kumo_ws.pykumo2.domain.commands import (
+from custom_components.kumo_comfort.const import DOMAIN
+from custom_components.kumo_comfort.coordinator import KumoDeviceCoordinator
+from custom_components.kumo_comfort.pykumo2.domain.commands import (
     Command,
     SetFanSpeed,
     SetSetpoints,
     SetVane,
 )
-from custom_components.ha_kumo_ws.pykumo2.domain.enums import FanSpeed, VaneDirection
-from custom_components.ha_kumo_ws.pykumo2.errors import (
+from custom_components.kumo_comfort.pykumo2.domain.enums import FanSpeed, VaneDirection
+from custom_components.kumo_comfort.pykumo2.errors import (
     AuthenticationError,
     KumoError,
     RateLimitedError,
 )
-from custom_components.ha_kumo_ws.pykumo2.routing.policy import NoRouteError
-from custom_components.ha_kumo_ws.storage import async_save_units
+from custom_components.kumo_comfort.pykumo2.routing.policy import NoRouteError
+from custom_components.kumo_comfort.storage import async_save_units
 
 from .kumo import OFFICE, FakeAdapter, credentials
 

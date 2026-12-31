@@ -1140,7 +1140,7 @@ wheels = [
 ]
 
 [[package]]
-name = "ha-kumo-ws"
+name = "kumo-comfort"
 version = "0.0.0"
 source = { virtual = "." }
 dependencies = [

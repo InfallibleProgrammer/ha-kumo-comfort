@@ -10,9 +10,9 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import issue_registry as ir
 
-from custom_components.ha_kumo_ws.const import DOMAIN
-from custom_components.ha_kumo_ws.pykumo2.cloud.transport import CloudTransport
-from custom_components.ha_kumo_ws.pykumo2.errors import (
+from custom_components.kumo_comfort.const import DOMAIN
+from custom_components.kumo_comfort.pykumo2.cloud.transport import CloudTransport
+from custom_components.kumo_comfort.pykumo2.errors import (
     CloudError,
     LocalAuthError,
     LocalTimeoutError,

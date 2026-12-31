@@ -1,6 +1,6 @@
 """Tests for optimistic holds that mask stale reads after a command."""
 
-from custom_components.ha_kumo_ws.pykumo2.domain.holds import HoldTable
+from custom_components.kumo_comfort.pykumo2.domain.holds import HoldTable
 
 S = "S1"
 

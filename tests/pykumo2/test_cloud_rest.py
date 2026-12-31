@@ -8,11 +8,11 @@ from collections.abc import Callable
 import httpx
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.cloud.budget import CloudCallLedger
-from custom_components.ha_kumo_ws.pykumo2.cloud.const import APP_VERSION, BASE_URL
-from custom_components.ha_kumo_ws.pykumo2.cloud.rest import CloudRestClient
-from custom_components.ha_kumo_ws.pykumo2.cloud.tokens import TokenManager
-from custom_components.ha_kumo_ws.pykumo2.errors import (
+from custom_components.kumo_comfort.pykumo2.cloud.budget import CloudCallLedger
+from custom_components.kumo_comfort.pykumo2.cloud.const import APP_VERSION, BASE_URL
+from custom_components.kumo_comfort.pykumo2.cloud.rest import CloudRestClient
+from custom_components.kumo_comfort.pykumo2.cloud.tokens import TokenManager
+from custom_components.kumo_comfort.pykumo2.errors import (
     AuthenticationError,
     CloudError,
     RateLimitedError,
@@ -117,7 +117,7 @@ async def test_login_then_authed_calls_reuse_the_access_token() -> None:
 
 
 async def test_only_command_bodies_are_logged(caplog: pytest.LogCaptureFixture) -> None:
-    caplog.set_level(logging.DEBUG, "custom_components.ha_kumo_ws")
+    caplog.set_level(logging.DEBUG, "custom_components.kumo_comfort")
     rig = Rig()
     body = {"deviceSerial": "12Z34P567F100123A", "commands": {"power": 1}}
     await rig.rest.send_command(body)

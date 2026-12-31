@@ -49,14 +49,14 @@ jobs:
         run: |
           .venv/bin/python - <<'EOF'
           import importlib, pkgutil
-          import custom_components.ha_kumo_ws as pkg
+          import custom_components.kumo_comfort as pkg
           names = [m.name for m in pkgutil.walk_packages(pkg.__path__, pkg.__name__ + ".")]
           for name in names:
               importlib.import_module(name)
           print(f"imported {len(names)} modules")
           EOF
       - name: Type check (mypy)
-        run: .venv/bin/mypy custom_components/ha_kumo_ws
+        run: .venv/bin/mypy custom_components/kumo_comfort
       - name: Tests (pytest)
         run: .venv/bin/pytest -q
 

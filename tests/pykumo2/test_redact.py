@@ -2,7 +2,7 @@
 
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.util.redact import (
+from custom_components.kumo_comfort.pykumo2.util.redact import (
     REDACTED,
     redact,
     redact_ids,

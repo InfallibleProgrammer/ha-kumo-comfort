@@ -11,19 +11,19 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import issue_registry as ir
 
-from custom_components.ha_kumo_ws.cn105_task import Cn105Poller
-from custom_components.ha_kumo_ws.const import DOMAIN
-from custom_components.ha_kumo_ws.coordinator import KumoDeviceCoordinator
-from custom_components.ha_kumo_ws.pykumo2.domain.enums import HvacMode, TempSource
-from custom_components.ha_kumo_ws.pykumo2.errors import (
+from custom_components.kumo_comfort.cn105_task import Cn105Poller
+from custom_components.kumo_comfort.const import DOMAIN
+from custom_components.kumo_comfort.coordinator import KumoDeviceCoordinator
+from custom_components.kumo_comfort.pykumo2.domain.enums import HvacMode, TempSource
+from custom_components.kumo_comfort.pykumo2.errors import (
     AuthenticationError,
     CredentialsMissingError,
     LocalAuthError,
 )
-from custom_components.ha_kumo_ws.remote_steer import SetpointSteerer
-from custom_components.ha_kumo_ws.remote_temp import RemoteTempFeeder, SourceRecords
-from custom_components.ha_kumo_ws.smart_control import ParkRecords, SmartController
-from custom_components.ha_kumo_ws.steer_records import SteerRecords
+from custom_components.kumo_comfort.remote_steer import SetpointSteerer
+from custom_components.kumo_comfort.remote_temp import RemoteTempFeeder, SourceRecords
+from custom_components.kumo_comfort.smart_control import ParkRecords, SmartController
+from custom_components.kumo_comfort.steer_records import SteerRecords
 
 from .conftest import DAY, ENTRY_ID, PACKAGE, PASSWORDS, SENSOR, Setup, pass_time, reload, report
 from .kumo import (

@@ -1,5 +1,5 @@
 {
-  "domain": "ha_kumo_ws",
+  "domain": "kumo_comfort",
   "name": "Mitsubishi Comfort (WS)",
   "after_dependencies": [
     "recorder"
@@ -16,11 +16,11 @@
       "registered_devices": true
     }
   ],
-  "documentation": "https://github.com/InfallibleProgrammer/ha_kumo_ws",
+  "documentation": "https://github.com/InfallibleProgrammer/ha-kumo-comfort",
   "iot_class": "cloud_push",
-  "issue_tracker": "https://github.com/InfallibleProgrammer/ha_kumo_ws/issues",
+  "issue_tracker": "https://github.com/InfallibleProgrammer/ha-kumo-comfort/issues",
   "requirements": [
     "python-socketio[client]>=5.16.2"
   ],
-  "version": "2.6.0-beta.7"
+  "version": "2.6.0-beta.8"
 }
