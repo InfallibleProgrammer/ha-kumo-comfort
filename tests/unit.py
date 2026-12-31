@@ -50,6 +50,7 @@ class FakeUnit:
             ),
         )
         self.sent: list[Any] = []
+        self.status_requests = 0
         self.gate: asyncio.Event | None = None  # commands wait here while set
         self.error: HomeAssistantError | None = None
         self.listeners: list[Callable[[], None]] = []
@@ -64,8 +65,14 @@ class FakeUnit:
 
     def update(self, **state: Any) -> None:
         """A poll result."""
-        self.data = dataclasses.replace(self.data, updated_at=self.hub.clock.now(), **state)
+        now = self.hub.clock.now()
+        if "power" in state:
+            state["power_reported_at"] = now
+        self.data = dataclasses.replace(self.data, updated_at=now, **state)
         self.async_update_listeners()
+
+    async def async_request_status(self) -> None:
+        self.status_requests += 1
 
     async def async_execute(self, command: Any, *, coalesce: str | None = None) -> None:
         command = command(self.data) if callable(command) else command
