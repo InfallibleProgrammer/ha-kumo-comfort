@@ -93,7 +93,7 @@ class CredentialOptionsFlow(OptionsFlowWithReload):
             return self._finish_unchanged()
         service = await self._async_credentials()
         if self._export == "backup":
-            text, fmt = service.export_backup(), "ha_kumo_ws backup"
+            text, fmt = service.export_backup(), "kumo_comfort backup"
         else:
             text, fmt = service.export_kumo_cache(), "kumo_cache"
         schema = probatio.Schema(

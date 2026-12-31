@@ -9,8 +9,8 @@ from typing import Any, ClassVar
 
 import httpx
 
-from custom_components.ha_kumo_ws.pykumo2.credentials.models import Secret, UnitCredentials
-from custom_components.ha_kumo_ws.pykumo2.local.cn105.frames import build_cn105_frame
+from custom_components.kumo_comfort.pykumo2.credentials.models import Secret, UnitCredentials
+from custom_components.kumo_comfort.pykumo2.local.cn105.frames import build_cn105_frame
 
 from .simulator import SimulatedUnit
 

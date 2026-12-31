@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from custom_components.ha_kumo_ws.pykumo2.local.discovery import fingerprint_scan
+from custom_components.kumo_comfort.pykumo2.local.discovery import fingerprint_scan
 
 
 def parse_args() -> argparse.Namespace:

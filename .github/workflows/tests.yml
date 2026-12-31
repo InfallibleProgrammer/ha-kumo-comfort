@@ -53,7 +53,7 @@ jobs:
           python-version: "3.14"
       - run: uv sync --locked
       # Checks the integration against the Home Assistant release pinned in the dev group.
-      - run: uv run mypy custom_components/ha_kumo_ws
+      - run: uv run mypy custom_components/kumo_comfort
 
   test:
     name: Tests (pytest)

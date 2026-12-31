@@ -12,9 +12,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from pytest_homeassistant.common import async_fire_time_changed
 
-from custom_components.ha_kumo_ws.pykumo2.clock import SystemClock
-from custom_components.ha_kumo_ws.pykumo2.domain.capabilities import Capabilities
-from custom_components.ha_kumo_ws.pykumo2.domain.commands import (
+from custom_components.kumo_comfort.pykumo2.clock import SystemClock
+from custom_components.kumo_comfort.pykumo2.domain.capabilities import Capabilities
+from custom_components.kumo_comfort.pykumo2.domain.commands import (
     Batch,
     SetFanSpeed,
     SetMode,
@@ -22,8 +22,8 @@ from custom_components.ha_kumo_ws.pykumo2.domain.commands import (
     SetSetpoints,
     SetTempSource,
 )
-from custom_components.ha_kumo_ws.pykumo2.domain.enums import HvacMode
-from custom_components.ha_kumo_ws.pykumo2.domain.state import DeviceState
+from custom_components.kumo_comfort.pykumo2.domain.enums import HvacMode
+from custom_components.kumo_comfort.pykumo2.domain.state import DeviceState
 
 SENSOR = "sensor.room"
 SERIAL = "S1"

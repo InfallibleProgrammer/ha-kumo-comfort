@@ -1,12 +1,12 @@
 """Tests for building unit capabilities from a profile."""
 
-from custom_components.ha_kumo_ws.pykumo2.domain.capabilities import (
+from custom_components.kumo_comfort.pykumo2.domain.capabilities import (
     DEFAULT_MAX_C,
     DEFAULT_MIN_C,
     Capabilities,
     SetpointRange,
 )
-from custom_components.ha_kumo_ws.pykumo2.domain.enums import FanSpeed, HvacMode, VaneDirection
+from custom_components.kumo_comfort.pykumo2.domain.enums import FanSpeed, HvacMode, VaneDirection
 
 FULL_PROFILE = {
     "hasModeDry": True,

@@ -12,17 +12,17 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import issue_registry as ir
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.ha_kumo_ws import remote_steer
-from custom_components.ha_kumo_ws.const import DOMAIN
-from custom_components.ha_kumo_ws.pykumo2.domain.commands import (
+from custom_components.kumo_comfort import remote_steer
+from custom_components.kumo_comfort.const import DOMAIN
+from custom_components.kumo_comfort.pykumo2.domain.commands import (
     Batch,
     SetPower,
     SetSetpoints,
 )
-from custom_components.ha_kumo_ws.pykumo2.domain.enums import HvacMode
-from custom_components.ha_kumo_ws.remote_steer import SetpointSteerer, async_restore_targets
-from custom_components.ha_kumo_ws.steer_model import SteerOptions
-from custom_components.ha_kumo_ws.steer_records import SteerRecords
+from custom_components.kumo_comfort.pykumo2.domain.enums import HvacMode
+from custom_components.kumo_comfort.remote_steer import SetpointSteerer, async_restore_targets
+from custom_components.kumo_comfort.steer_model import SteerOptions
+from custom_components.kumo_comfort.steer_records import SteerRecords
 
 from .unit import SENSOR, SERIAL, FakeUnit, live, report, settle, wait
 

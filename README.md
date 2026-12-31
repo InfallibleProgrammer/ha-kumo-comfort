@@ -50,7 +50,7 @@ Searching the store for "Mitsubishi Comfort" finds EnumC's version, not this one
 
 ### Manual
 
-Copy `custom_components/ha_kumo_ws` from the [latest release](https://github.com/InfallibleProgrammer/ha-kumo-comfort/releases) into the `custom_components` folder of your Home Assistant configuration, then restart Home Assistant.
+Copy `custom_components/kumo_comfort` from the [latest release](https://github.com/InfallibleProgrammer/ha-kumo-comfort/releases) into the `custom_components` folder of your Home Assistant configuration, then restart Home Assistant.
 
 ## Setup
 
@@ -208,14 +208,27 @@ The Compressor sensor needs CN105 code 0x06. The 0x03 runtime counter is still e
 ## Removal
 
 1. Go to **Settings → Devices & services → Mitsubishi Comfort (WS)**, open the ⋮ menu and choose **Delete**. This removes the devices and entities.
-2. Remove the integration from **Marketplace** (or delete `custom_components/ha_kumo_ws` if you installed it by hand).
+2. Remove the integration from **Marketplace** (or delete `custom_components/kumo_comfort` if you installed it by hand).
 3. Restart Home Assistant.
 
 Nothing is changed in your Mitsubishi Comfort account or on the units.
 
+## Moving from the ha_kumo_ws domain
+
+Up to v2.6.0-beta.7, this integration used the domain `ha_kumo_ws`, like EnumC's version. The Marketplace can't update across that change, so it has to be set up again once:
+
+1. Write down your options (such as smart control and room sensors) and any entities you renamed. They aren't kept.
+2. If your units have local credentials, export them under **Configure** in the integration. The backup works in the new version.
+3. Under **Settings → Devices & services**, delete the integration.
+4. Uninstall it in **Marketplace** and restart Home Assistant.
+5. [Install this version](#installation), restart, and [set it up](#setup) again.
+6. Check your dashboards, automations and voice assistants. An entity that gets the same entity ID as before keeps its history.
+
+Don't run both at the same time: they would control the same units.
+
 ## Coming from EnumC's version
 
-This project was forked from [EnumC/ha_kumo_ws](https://github.com/EnumC/ha_kumo_ws) and is now developed on its own. To switch, remove the other version from Marketplace, but keep the integration itself under Devices & services. Then [install this one](#installation) and restart. Both use the `ha_kumo_ws` domain, so your setup, entities and options carry over.
+This project was forked from [EnumC/ha_kumo_ws](https://github.com/EnumC/ha_kumo_ws) and is now developed on its own. It has its own domain, `kumo_comfort`, so a setup made with EnumC's version doesn't carry over. Follow the steps in [Moving from the ha_kumo_ws domain](#moving-from-the-ha_kumo_ws-domain).
 
 Compared with EnumC's version 2.4.1:
 
@@ -237,12 +250,12 @@ Please report vulnerabilities privately as described in the [security policy](SE
 
 ## Development
 
-The integration lives in `custom_components/ha_kumo_ws/`. The protocol client, `pykumo2/`, holds the cloud REST and socket client, the local adapter client and the state model. Python files stay at 800 lines or fewer, which CI checks.
+The integration lives in `custom_components/kumo_comfort/`. The protocol client, `pykumo2/`, holds the cloud REST and socket client, the local adapter client and the state model. Python files stay at 800 lines or fewer, which CI checks.
 
 ```bash
 uv sync                                  # dev environment (Home Assistant 2026.12.3)
 uv run ruff check . && uv run ruff format --check .
-uv run mypy custom_components/ha_kumo_ws
+uv run mypy custom_components/kumo_comfort
 uv run pytest
 ```
 
@@ -260,6 +273,6 @@ Pull requests use the [template](.github/pull_request_template.md), a type prefi
 
 - [EnumC/ha_kumo_ws](https://github.com/EnumC/ha_kumo_ws): the WebSocket integration this project was forked from.
 - [dlarrick/hass-kumo](https://github.com/dlarrick/hass-kumo), [jjustinwilson/comfort_HA](https://github.com/jjustinwilson/comfort_HA) and [ventz/kumo-cloud-v3-api-comfort-client](https://github.com/ventz/kumo-cloud-v3-api-comfort-client), whose work EnumC's integration started from.
-- The Fahrenheit conversion table comes from [ha-comfort](custom_components/ha_kumo_ws/pykumo2/NOTICE.md) (MIT).
+- The Fahrenheit conversion table comes from [ha-comfort](custom_components/kumo_comfort/pykumo2/NOTICE.md) (MIT).
 
 Licensed under the [MIT License](LICENSE).

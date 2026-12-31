@@ -12,9 +12,9 @@ from homeassistant.helpers import issue_registry as ir
 from pytest_homeassistant.common import MockConfigEntry
 from pytest_homeassistant.components.recorder.common import async_wait_recording_done
 
-from custom_components.ha_kumo_ws import remote_steer
-from custom_components.ha_kumo_ws.const import DOMAIN
-from custom_components.ha_kumo_ws.pykumo2.domain.commands import (
+from custom_components.kumo_comfort import remote_steer
+from custom_components.kumo_comfort.const import DOMAIN
+from custom_components.kumo_comfort.pykumo2.domain.commands import (
     InjectRoomTemp,
     SetFanSpeed,
     SetMode,
@@ -22,9 +22,9 @@ from custom_components.ha_kumo_ws.pykumo2.domain.commands import (
     SetSetpoints,
     SetTempSource,
 )
-from custom_components.ha_kumo_ws.pykumo2.domain.enums import FanSpeed, HvacMode, TempSource
-from custom_components.ha_kumo_ws.remote_steer import SetpointSteerer
-from custom_components.ha_kumo_ws.remote_temp import (
+from custom_components.kumo_comfort.pykumo2.domain.enums import FanSpeed, HvacMode, TempSource
+from custom_components.kumo_comfort.remote_steer import SetpointSteerer
+from custom_components.kumo_comfort.remote_temp import (
     RemoteTempFeeder,
     SourceRecords,
     async_longest_report_gap,
@@ -32,9 +32,13 @@ from custom_components.ha_kumo_ws.remote_temp import (
     auto_stale_after,
     state_celsius,
 )
-from custom_components.ha_kumo_ws.smart_control import ControlOptions, ParkRecords, SmartController
-from custom_components.ha_kumo_ws.steer_model import SteerOptions
-from custom_components.ha_kumo_ws.steer_records import SteerRecords
+from custom_components.kumo_comfort.smart_control import (
+    ControlOptions,
+    ParkRecords,
+    SmartController,
+)
+from custom_components.kumo_comfort.steer_model import SteerOptions
+from custom_components.kumo_comfort.steer_records import SteerRecords
 
 from .unit import SENSOR, SERIAL, FakeUnit, report, settle, wait
 
@@ -301,7 +305,7 @@ async def test_leftover_source_is_restored(
     async def recover(_seconds: float) -> None:
         unit.error = None
 
-    with patch("custom_components.ha_kumo_ws.remote_temp.asyncio.sleep", recover):
+    with patch("custom_components.kumo_comfort.remote_temp.asyncio.sleep", recover):
         await async_restore_source(unit, records)  # type: ignore[arg-type]
     assert unit.sent == [SetTempSource(TempSource.RETURNAIR)] * sent
     assert not records.pending(SERIAL)

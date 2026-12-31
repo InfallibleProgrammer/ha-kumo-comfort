@@ -12,8 +12,8 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.util.unit_system import US_CUSTOMARY_SYSTEM
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.ha_kumo_ws.pykumo2.domain.enums import HvacMode
-from custom_components.ha_kumo_ws.smart_control import ParkRecords
+from custom_components.kumo_comfort.pykumo2.domain.enums import HvacMode
+from custom_components.kumo_comfort.smart_control import ParkRecords
 
 from .conftest import ENTRY_ID, LoadEntry, pass_time, reload
 from .kumo import OFFICE, FakeKumo

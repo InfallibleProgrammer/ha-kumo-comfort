@@ -3,9 +3,9 @@
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 
-from custom_components.ha_kumo_ws.pykumo2.domain.commands import Command
-from custom_components.ha_kumo_ws.pykumo2.domain.state import DeviceState, StatePatch
-from custom_components.ha_kumo_ws.pykumo2.transport import LeaseReason, Node, TransportKind
+from custom_components.kumo_comfort.pykumo2.domain.commands import Command
+from custom_components.kumo_comfort.pykumo2.domain.state import DeviceState, StatePatch
+from custom_components.kumo_comfort.pykumo2.transport import LeaseReason, Node, TransportKind
 
 
 class FakeClock:

@@ -7,6 +7,7 @@ from dataclasses import dataclass, replace
 from ..local.signing import decode_credentials
 from .models import Secret, UnitCredentials
 
+# Named after the old domain, so backups work in both versions.
 _BACKUP_FORMAT = "ha_kumo_ws.credentials"
 _BACKUP_VERSION = 1
 
@@ -47,7 +48,7 @@ def decode_data(parsed: object) -> DecodeResult:
 
 
 def encode_backup(units: Iterable[UnitCredentials]) -> str:
-    """Serialize units as a pretty ha_kumo_ws credentials backup, sorted by serial."""
+    """Serialize units as a pretty kumo_comfort credentials backup, sorted by serial."""
     payload = {
         "format": _BACKUP_FORMAT,
         "version": _BACKUP_VERSION,

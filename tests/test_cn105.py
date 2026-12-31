@@ -8,9 +8,9 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
-from custom_components.ha_kumo_ws.const import DOMAIN
-from custom_components.ha_kumo_ws.entity import unique_id
-from custom_components.ha_kumo_ws.pykumo2.errors import LocalTimeoutError
+from custom_components.kumo_comfort.const import DOMAIN
+from custom_components.kumo_comfort.entity import unique_id
+from custom_components.kumo_comfort.pykumo2.errors import LocalTimeoutError
 
 from .conftest import PACKAGE, Setup, pass_time
 from .kumo import OFFICE, FakeAdapter

@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.errors import (
+from custom_components.kumo_comfort.pykumo2.errors import (
     LocalAuthError,
     LocalBusyError,
     LocalConnectionError,
@@ -13,7 +13,7 @@ from custom_components.ha_kumo_ws.pykumo2.errors import (
     LocalProtocolError,
     LocalTimeoutError,
 )
-from custom_components.ha_kumo_ws.pykumo2.local.client import LocalUnitClient
+from custom_components.kumo_comfort.pykumo2.local.client import LocalUnitClient
 
 from .conftest import StartAdapter
 from .fakes import FakeClock

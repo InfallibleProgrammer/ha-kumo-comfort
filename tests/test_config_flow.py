@@ -12,12 +12,12 @@ from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.ha_kumo_ws.config_flow import local_unique_id
-from custom_components.ha_kumo_ws.const import DOMAIN
-from custom_components.ha_kumo_ws.pykumo2.credentials.models import Secret, UnitCredentials
-from custom_components.ha_kumo_ws.pykumo2.credentials.provider import FetchResult
-from custom_components.ha_kumo_ws.pykumo2.errors import CloudError
-from custom_components.ha_kumo_ws.storage import async_load_service, async_save_units, storage_key
+from custom_components.kumo_comfort.config_flow import local_unique_id
+from custom_components.kumo_comfort.const import DOMAIN
+from custom_components.kumo_comfort.pykumo2.credentials.models import Secret, UnitCredentials
+from custom_components.kumo_comfort.pykumo2.credentials.provider import FetchResult
+from custom_components.kumo_comfort.pykumo2.errors import CloudError
+from custom_components.kumo_comfort.storage import async_load_service, async_save_units, storage_key
 
 from .conftest import PACKAGE, LoadEntry, suggested
 from .kumo import (

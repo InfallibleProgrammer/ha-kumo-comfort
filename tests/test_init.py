@@ -9,9 +9,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.ha_kumo_ws.const import DOMAIN
-from custom_components.ha_kumo_ws.entity import unique_id
-from custom_components.ha_kumo_ws.pykumo2.errors import AuthenticationError, CloudError
+from custom_components.kumo_comfort.const import DOMAIN
+from custom_components.kumo_comfort.entity import unique_id
+from custom_components.kumo_comfort.pykumo2.errors import AuthenticationError, CloudError
 
 from .conftest import ENTRY_ID, PACKAGE, SENSOR, Setup, reload
 from .kumo import OFFICE, PASSWORD, SITE, USER, FakeAdapter, FakeKumo
