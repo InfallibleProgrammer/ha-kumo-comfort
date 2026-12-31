@@ -116,9 +116,12 @@ def _usable(unit: UnitCredentials) -> bool:
 
 
 def _without_password(data: Mapping[str, Any], token: str | None) -> dict[str, Any]:
-    """Entry data with the refresh token in place of the password (kept if no token)."""
+    """Entry data with the refresh token in place of the password (kept if no token).
+
+    An older refresh token is always dropped: it may belong to another account.
+    """
     if not token:
-        return dict(data)
+        return {k: v for k, v in data.items() if k != CONF_REFRESH_TOKEN}
     return {**{k: v for k, v in data.items() if k != CONF_PASSWORD}, CONF_REFRESH_TOKEN: token}
 
 

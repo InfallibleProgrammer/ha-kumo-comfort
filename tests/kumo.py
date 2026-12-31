@@ -50,6 +50,7 @@ class FakeKumo:
         self.models: dict[str, str] = {}
         self.crypto: dict[str, str] = {}  # crypto serials, part of the local credentials
         self.gives_refresh_token = True
+        self.garbled_refresh = False  # refreshing answers 200 without any tokens
         self.down = False
         self.command_status = 200
         self.listener: Callable[[str, dict[str, Any]], None] | None = None
@@ -61,6 +62,8 @@ class FakeKumo:
 
     def handle(self, request: httpx.Request) -> httpx.Response:
         path = request.url.path
+        if path == "/v3/refresh" and self.garbled_refresh:
+            return httpx.Response(200, content=b"<html>Maintenance</html>")
         if path == "/v3/refresh":
             return httpx.Response(200, json=self._tokens())
         if self.down:

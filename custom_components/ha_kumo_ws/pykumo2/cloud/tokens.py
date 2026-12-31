@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from typing import Any, Protocol, Self
 
 from ..clock import Clock
-from ..errors import AuthenticationError
+from ..errors import AuthenticationError, CloudError
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -65,13 +65,17 @@ class TokenInfo:
 
     @classmethod
     def from_response(cls, data: object, now: float) -> Self:
-        """Parse a login ({"token": {...}}) or refresh (top-level) response."""
+        """Parse a login ({"token": {...}}) or refresh (top-level) response.
+
+        A reply without an access token is a cloud problem, not a rejected login, so the
+        stored refresh token stays in use.
+        """
         source = data.get("token") if isinstance(data, Mapping) else None
         if not isinstance(source, Mapping):
             source = data if isinstance(data, Mapping) else {}
         access, refresh = source.get("access"), source.get("refresh")
         if not isinstance(access, str) or not access:
-            raise AuthenticationError("token response has no access token")
+            raise CloudError("token response has no access token")
         return cls.from_tokens(access, refresh if isinstance(refresh, str) else "", now)
 
     def access_valid(self, now: float) -> bool:

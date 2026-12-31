@@ -195,6 +195,23 @@ async def test_revoked_refresh_token_without_password_needs_a_new_login() -> Non
     assert tokens.auth_failed
 
 
+@pytest.mark.parametrize("body", [b"", b"<html>Maintenance</html>", b"{}"])
+async def test_refresh_reply_without_tokens_keeps_the_stored_token(body: bytes) -> None:
+    clock = FakeClock()
+    stored = _jwt(clock.t + YEAR, "stored")
+    replies = [httpx.Response(200, content=body), httpx.Response(200, json={"access": "a"})]
+    http = httpx.AsyncClient(transport=httpx.MockTransport(lambda _request: replies.pop(0)))
+    rest = CloudRestClient(http, CloudCallLedger(clock), clock)
+    tokens = TokenManager(rest, "user@example.com", None, clock, refresh_token=stored)
+
+    with pytest.raises(CloudError) as caught:
+        await tokens.async_access_token()
+    assert not isinstance(caught.value, AuthenticationError)
+    assert not tokens.auth_failed
+    assert tokens.refresh_token == stored
+    assert await tokens.async_access_token() == "a"
+
+
 async def test_commands_and_relays() -> None:
     rig = Rig()
     assert await rig.rest.send_command({"deviceSerial": "S1", "power": 1}) == {"ok": True}
@@ -255,7 +272,7 @@ async def test_unbound_tokens_and_owned_client() -> None:
     rest = CloudRestClient(factory, CloudCallLedger(clock), clock)
     with pytest.raises(AuthenticationError):
         await rest.get_sites()
-    with pytest.raises(AuthenticationError):  # empty body: no access token
+    with pytest.raises(CloudError, match="no access token"):  # empty body
         await rest.login("u", "p")
     assert len(made) == 1
     await rest.async_close()

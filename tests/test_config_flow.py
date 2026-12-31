@@ -324,6 +324,19 @@ async def test_reconfigure_adds_a_cloud_login(
     assert "password" not in entry.data
 
 
+async def test_reconfigure_to_another_account_drops_the_old_token(
+    hass: HomeAssistant, kumo: FakeKumo, no_setup: AsyncMock
+) -> None:
+    """Kumo gives no refresh token, so the new password is kept instead."""
+    kumo.gives_refresh_token = False
+    entry = _entry(hass, "local_backup", username="old@example.com", refresh_token=jwt())
+    result = await entry.start_reconfigure_flow(hass)
+    result = await _next(hass, result, **LOGIN)
+    assert result["reason"] == "reconfigure_successful"
+    assert (entry.data["username"], entry.data["password"]) == (USER, PASSWORD)
+    assert "refresh_token" not in entry.data
+
+
 async def test_reconfigure_accepts_the_account_in_other_capitals(
     hass: HomeAssistant, kumo: FakeKumo, no_setup: AsyncMock
 ) -> None:
