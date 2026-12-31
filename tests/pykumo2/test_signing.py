@@ -2,7 +2,7 @@
 
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.local.signing import compute_token, decode_credentials
+from custom_components.kumo_comfort.pykumo2.local.signing import compute_token, decode_credentials
 
 STATUS = b'{"c":{"indoorUnit":{"status":{}}}}'
 HEAT = b'{"c":{"indoorUnit":{"status":{"mode":"heat"}}}}'

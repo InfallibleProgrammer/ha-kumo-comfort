@@ -7,21 +7,21 @@ from typing import Any
 
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.credentials import codec
-from custom_components.ha_kumo_ws.pykumo2.credentials.models import Secret, UnitCredentials
-from custom_components.ha_kumo_ws.pykumo2.credentials.provider import (
+from custom_components.kumo_comfort.pykumo2.credentials import codec
+from custom_components.kumo_comfort.pykumo2.credentials.models import Secret, UnitCredentials
+from custom_components.kumo_comfort.pykumo2.credentials.provider import (
     CloudCredentialProvider,
     CloudUnitInfo,
     FetchResult,
 )
-from custom_components.ha_kumo_ws.pykumo2.credentials.repository import (
+from custom_components.kumo_comfort.pykumo2.credentials.repository import (
     InMemoryCredentialRepository,
     StoredCredentials,
     from_json_dict,
     to_json_dict,
 )
-from custom_components.ha_kumo_ws.pykumo2.credentials.service import CredentialService
-from custom_components.ha_kumo_ws.pykumo2.errors import (
+from custom_components.kumo_comfort.pykumo2.credentials.service import CredentialService
+from custom_components.kumo_comfort.pykumo2.errors import (
     AuthenticationError,
     CloudError,
     LocalConnectionError,

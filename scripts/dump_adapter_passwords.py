@@ -9,15 +9,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from custom_components.ha_kumo_ws.pykumo2.clock import SystemClock
-from custom_components.ha_kumo_ws.pykumo2.cloud.budget import CloudCallLedger
-from custom_components.ha_kumo_ws.pykumo2.cloud.rest import (
+from custom_components.kumo_comfort.pykumo2.clock import SystemClock
+from custom_components.kumo_comfort.pykumo2.cloud.budget import CloudCallLedger
+from custom_components.kumo_comfort.pykumo2.cloud.rest import (
     CloudRestClient,
     default_client_factory,
 )
-from custom_components.ha_kumo_ws.pykumo2.cloud.socket import CloudSocketSession
-from custom_components.ha_kumo_ws.pykumo2.cloud.tokens import TokenManager
-from custom_components.ha_kumo_ws.pykumo2.errors import KumoError
+from custom_components.kumo_comfort.pykumo2.cloud.socket import CloudSocketSession
+from custom_components.kumo_comfort.pykumo2.cloud.tokens import TokenManager
+from custom_components.kumo_comfort.pykumo2.errors import KumoError
 
 
 async def _units(rest: CloudRestClient) -> dict[str, str]:

@@ -2,7 +2,7 @@
 
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.domain.enums import (
+from custom_components.kumo_comfort.pykumo2.domain.enums import (
     SETTABLE_TEMP_SOURCES,
     FanSpeed,
     HvacMode,

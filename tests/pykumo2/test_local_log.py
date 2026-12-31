@@ -6,19 +6,19 @@ from typing import Any
 
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.errors import LocalConnectionError, LocalError
-from custom_components.ha_kumo_ws.pykumo2.local.client import LocalUnitClient
-from custom_components.ha_kumo_ws.pykumo2.local.codec import LocalCodec
-from custom_components.ha_kumo_ws.pykumo2.local.discovery import match_units
-from custom_components.ha_kumo_ws.pykumo2.local.transport import LocalTransport
-from custom_components.ha_kumo_ws.pykumo2.local.wire_log import loggable
-from custom_components.ha_kumo_ws.pykumo2.util.redact import REDACTED
+from custom_components.kumo_comfort.pykumo2.errors import LocalConnectionError, LocalError
+from custom_components.kumo_comfort.pykumo2.local.client import LocalUnitClient
+from custom_components.kumo_comfort.pykumo2.local.codec import LocalCodec
+from custom_components.kumo_comfort.pykumo2.local.discovery import match_units
+from custom_components.kumo_comfort.pykumo2.local.transport import LocalTransport
+from custom_components.kumo_comfort.pykumo2.local.wire_log import loggable
+from custom_components.kumo_comfort.pykumo2.util.redact import REDACTED
 
 from .conftest import StartAdapter
 from .http_adapter import BUSY, CREDS, REJECTED, SERIAL
 
 QUERY = b'{"c":{"indoorUnit":{"status":{}}}}'
-LOGGER = "custom_components.ha_kumo_ws"
+LOGGER = "custom_components.kumo_comfort"
 
 
 def _reply(value: Any) -> bytes:

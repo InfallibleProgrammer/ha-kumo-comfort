@@ -11,10 +11,10 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.setup import async_setup_component
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.ha_kumo_ws.const import DOMAIN
-from custom_components.ha_kumo_ws.diagnostics import async_get_config_entry_diagnostics
-from custom_components.ha_kumo_ws.pykumo2.errors import LocalTimeoutError
-from custom_components.ha_kumo_ws.steer_records import SteerRecords
+from custom_components.kumo_comfort.const import DOMAIN
+from custom_components.kumo_comfort.diagnostics import async_get_config_entry_diagnostics
+from custom_components.kumo_comfort.pykumo2.errors import LocalTimeoutError
+from custom_components.kumo_comfort.steer_records import SteerRecords
 
 from .conftest import DAY, ENTRY_ID, SENSOR, LoadEntry, Setup, pass_time
 from .kumo import BEDROOM, OFFICE, SITE, FakeAdapter, FakeKumo

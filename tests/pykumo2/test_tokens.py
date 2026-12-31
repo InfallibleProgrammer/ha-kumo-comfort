@@ -6,8 +6,8 @@ import json
 
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.cloud.tokens import TokenInfo, TokenManager
-from custom_components.ha_kumo_ws.pykumo2.errors import AuthenticationError
+from custom_components.kumo_comfort.pykumo2.cloud.tokens import TokenInfo, TokenManager
+from custom_components.kumo_comfort.pykumo2.errors import AuthenticationError
 
 NOW = 1_800_000_000.0
 YEAR = 365 * 86400

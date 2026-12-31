@@ -5,18 +5,22 @@ from typing import Any
 
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.domain.commands import SetPower
-from custom_components.ha_kumo_ws.pykumo2.domain.enums import ConnectionMode, LinkState, SetupMethod
-from custom_components.ha_kumo_ws.pykumo2.errors import LocalAuthError, LocalTimeoutError
-from custom_components.ha_kumo_ws.pykumo2.routing.health import CircuitState, HealthTracker
-from custom_components.ha_kumo_ws.pykumo2.routing.policy import (
+from custom_components.kumo_comfort.pykumo2.domain.commands import SetPower
+from custom_components.kumo_comfort.pykumo2.domain.enums import (
+    ConnectionMode,
+    LinkState,
+    SetupMethod,
+)
+from custom_components.kumo_comfort.pykumo2.errors import LocalAuthError, LocalTimeoutError
+from custom_components.kumo_comfort.pykumo2.routing.health import CircuitState, HealthTracker
+from custom_components.kumo_comfort.pykumo2.routing.policy import (
     CLOUD_DISABLED,
     LOCAL_UNAVAILABLE,
     NOT_SUPPORTED_CLOUD,
     NoRouteError,
     RoutingPolicy,
 )
-from custom_components.ha_kumo_ws.pykumo2.transport import TransportKind
+from custom_components.kumo_comfort.pykumo2.transport import TransportKind
 
 from .fakes import FakeClock
 

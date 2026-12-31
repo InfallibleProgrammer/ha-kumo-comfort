@@ -13,9 +13,9 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
-from custom_components.ha_kumo_ws.const import DOMAIN
-from custom_components.ha_kumo_ws.entity import unique_id
-from custom_components.ha_kumo_ws.storage import async_save_units
+from custom_components.kumo_comfort.const import DOMAIN
+from custom_components.kumo_comfort.entity import unique_id
+from custom_components.kumo_comfort.storage import async_save_units
 
 from .conftest import LoadEntry
 from .kumo import BEDROOM, OFFICE, PASSWORD, SITE, USER, FakeAdapter, credentials

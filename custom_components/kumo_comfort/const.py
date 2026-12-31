@@ -4,7 +4,7 @@ from typing import Any, Final
 
 from homeassistant.const import Platform
 
-DOMAIN: Final = "ha_kumo_ws"
+DOMAIN: Final = "kumo_comfort"
 MANUFACTURER: Final = "Mitsubishi Electric"
 UNIQUE_ID_PREFIX: Final = "mitsubishi_comfort"
 

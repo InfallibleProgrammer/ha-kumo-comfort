@@ -2,8 +2,8 @@
 
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.credentials.models import Secret, UnitCredentials
-from custom_components.ha_kumo_ws.pykumo2.local.discovery import (
+from custom_components.kumo_comfort.pykumo2.credentials.models import Secret, UnitCredentials
+from custom_components.kumo_comfort.pykumo2.local.discovery import (
     fingerprint_scan,
     match_units,
     signed_probe,

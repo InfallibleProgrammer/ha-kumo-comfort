@@ -5,10 +5,10 @@ import logging
 
 import pytest
 
-from custom_components.ha_kumo_ws.pykumo2.errors import CloudError, LocalTimeoutError
-from custom_components.ha_kumo_ws.pykumo2.routing.address import AddressResolver
-from custom_components.ha_kumo_ws.pykumo2.routing.session_manager import CloudLeaseManager
-from custom_components.ha_kumo_ws.pykumo2.transport import LeaseReason
+from custom_components.kumo_comfort.pykumo2.errors import CloudError, LocalTimeoutError
+from custom_components.kumo_comfort.pykumo2.routing.address import AddressResolver
+from custom_components.kumo_comfort.pykumo2.routing.session_manager import CloudLeaseManager
+from custom_components.kumo_comfort.pykumo2.transport import LeaseReason
 
 from .fakes import FakeClock, FakeCloud, FakeCreds, FakeLocal, FakeScanner, FakeUnit
 
@@ -177,7 +177,7 @@ async def test_failed_hint_restores_the_old_address_and_rescans() -> None:
 
 
 async def test_rescan_does_not_log_the_whole_serial(caplog: pytest.LogCaptureFixture) -> None:
-    caplog.set_level(logging.DEBUG, "custom_components.ha_kumo_ws")
+    caplog.set_level(logging.DEBUG, "custom_components.kumo_comfort")
     serial = "12Z34P567F100123A"
     _clock, _local, _creds, _scanner, resolver = _resolver({serial: "192.0.2.40"})
     resolver.mark_lost(serial)

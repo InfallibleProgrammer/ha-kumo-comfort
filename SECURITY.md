@@ -20,6 +20,6 @@ This project was forked from [EnumC/ha_kumo_ws](https://github.com/EnumC/ha_kumo
 
 ## Scope
 
-In scope: the integration code in `custom_components/ha_kumo_ws`, including how it stores and sends Kumo Cloud credentials and unit passwords, and this repository's workflows.
+In scope: the integration code in `custom_components/kumo_comfort`, including how it stores and sends Kumo Cloud credentials and unit passwords, and this repository's workflows.
 
 Out of scope: Mitsubishi's Kumo Cloud service, the Wi-Fi adapter firmware, and Home Assistant itself. Report those to their vendors.

@@ -16,13 +16,13 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import section
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
-from custom_components.ha_kumo_ws.const import DOMAIN
-from custom_components.ha_kumo_ws.pykumo2.credentials.models import UnitCredentials
-from custom_components.ha_kumo_ws.storage import async_save_units
+from custom_components.kumo_comfort.const import DOMAIN
+from custom_components.kumo_comfort.pykumo2.credentials.models import UnitCredentials
+from custom_components.kumo_comfort.storage import async_save_units
 
 from .kumo import PASSWORD, SITE, USER, FakeAdapter, FakeKumo, credentials, jwt
 
-PACKAGE = "custom_components.ha_kumo_ws"
+PACKAGE = "custom_components.kumo_comfort"
 PASSWORDS = f"{PACKAGE}.pykumo2.cloud.socket.CloudSocketSession.request_adapter_status"
 
 type LoadEntry = Callable[..., Awaitable[MockConfigEntry]]
