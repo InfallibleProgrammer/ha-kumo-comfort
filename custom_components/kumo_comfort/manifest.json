@@ -1,6 +1,6 @@
 {
   "domain": "kumo_comfort",
-  "name": "Mitsubishi Comfort (WS)",
+  "name": "Mitsubishi Comfort (cloud + local)",
   "after_dependencies": [
     "recorder"
   ],
